@@ -592,7 +592,16 @@
     .gallery-track {
       display: flex;
       width: max-content;
-      animation: gallery-roll 70s linear infinite;
+      animation: gallery-roll 80s linear infinite;
+    }
+
+    .gallery-track + .gallery-track {
+      margin-top: 14px;
+    }
+
+    /* Segunda fila gira no sentido contrário */
+    .gallery-track--reverse {
+      animation-direction: reverse;
     }
 
     .gallery:hover .gallery-track,
@@ -607,7 +616,7 @@
 
     .gallery-item {
       position: relative;
-      flex: 0 0 clamp(200px, 19vw, 290px);
+      flex: 0 0 clamp(170px, 15vw, 240px);
       margin-right: 14px;
       overflow: hidden;
       aspect-ratio: 9 / 16;
@@ -1290,12 +1299,16 @@
       }
 
       .gallery-item {
-        flex-basis: 44vw;
+        flex-basis: 36vw;
         margin-right: 10px;
       }
 
       .gallery-track {
-        animation-duration: 50s;
+        animation-duration: 55s;
+      }
+
+      .gallery-track + .gallery-track {
+        margin-top: 10px;
       }
 
       .project-info p {
@@ -1754,34 +1767,36 @@
       </div>
 
       <div class="gallery reveal">
-        <div class="gallery-track" id="galleryTrack">
+        <div class="gallery-track" data-gallery-track>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-01.mp4" poster="assets/trabalho-01.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/galeria-v1.mp4" poster="assets/galeria-v1.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-02.mp4" poster="assets/trabalho-02.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-03.mp4" poster="assets/trabalho-03.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
           <div class="gallery-item"><img src="assets/galeria-f1.jpg" alt="Artista sob os refletores no palco" loading="lazy"></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-04.mp4" poster="assets/trabalho-04.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-05.mp4" poster="assets/trabalho-05.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/galeria-v2.mp4" poster="assets/galeria-v2.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-06.mp4" poster="assets/trabalho-06.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-07.mp4" poster="assets/trabalho-07.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
           <div class="gallery-item"><img src="assets/galeria-f2.jpg" alt="Artista com o braço erguido em luz azul" loading="lazy"></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-08.mp4" poster="assets/trabalho-08.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-09.mp4" poster="assets/trabalho-09.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
-          <div class="gallery-item"><img src="assets/galeria-f3.jpg" alt="Artista cantando ao microfone" loading="lazy"></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-10.mp4" poster="assets/trabalho-10.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-11.mp4" poster="assets/trabalho-11.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/galeria-v3.mp4" poster="assets/galeria-v3.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-12.mp4" poster="assets/trabalho-12.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-13.mp4" poster="assets/trabalho-13.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
-          <div class="gallery-item"><img src="assets/galeria-f4.jpg" alt="Artista no palco com fumaça e luzes" loading="lazy"></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-14.mp4" poster="assets/trabalho-14.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-15.mp4" poster="assets/trabalho-15.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/galeria-v4.mp4" poster="assets/galeria-v4.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
-          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-16.mp4" poster="assets/trabalho-16.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/galeria-v5.mp4" poster="assets/galeria-v5.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
-          <div class="gallery-item"><img src="assets/galeria-f5.jpg" alt="Palco com telão vermelho durante o show" loading="lazy"></div>
           <div class="gallery-item"><video class="lazy-video" data-src="assets/galeria-v6.mp4" poster="assets/galeria-v6.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
+        </div>
+        <div class="gallery-track gallery-track--reverse" data-gallery-track>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/galeria-v1.mp4" poster="assets/galeria-v1.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-03.mp4" poster="assets/trabalho-03.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-04.mp4" poster="assets/trabalho-04.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/galeria-v2.mp4" poster="assets/galeria-v2.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-07.mp4" poster="assets/trabalho-07.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-08.mp4" poster="assets/trabalho-08.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
+          <div class="gallery-item"><img src="assets/galeria-f3.jpg" alt="Artista cantando ao microfone" loading="lazy"></div>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-11.mp4" poster="assets/trabalho-11.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-12.mp4" poster="assets/trabalho-12.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
+          <div class="gallery-item"><img src="assets/galeria-f4.jpg" alt="Artista no palco com fumaça e luzes" loading="lazy"></div>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-15.mp4" poster="assets/trabalho-15.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
+          <div class="gallery-item"><video class="lazy-video" data-src="assets/trabalho-16.mp4" poster="assets/trabalho-16.jpg" muted loop playsinline preload="none" aria-label="Conteúdo produzido por Ravenna"></video></div>
+          <div class="gallery-item"><img src="assets/galeria-f5.jpg" alt="Palco com telão vermelho durante o show" loading="lazy"></div>
           <div class="gallery-item"><img src="assets/galeria-f6.jpg" alt="Artista apontando para o alto durante o show" loading="lazy"></div>
         </div>
       </div>
@@ -2119,12 +2134,12 @@
 
   <script>
     /* Carrossel: duplica os itens para o giro ficar contínuo, sem emenda */
-    const galleryTrack = document.getElementById("galleryTrack");
-
-    [...galleryTrack.children].forEach((item) => {
-      const clone = item.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      galleryTrack.appendChild(clone);
+    document.querySelectorAll("[data-gallery-track]").forEach((track) => {
+      [...track.children].forEach((item) => {
+        const clone = item.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+      });
     });
 
     /* Barra de progresso da rolagem */
