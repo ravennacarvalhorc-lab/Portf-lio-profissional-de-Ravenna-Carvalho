@@ -61,6 +61,10 @@
       max-width: 100%;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     /* CABEÇALHO */
 
     .header {
@@ -196,7 +200,8 @@
         );
     }
 
-    .hero-image img {
+    .hero-image img,
+    .hero-image video {
       width: 100%;
       height: 100%;
       display: block;
@@ -441,7 +446,8 @@
       aspect-ratio: 1.7 / 1;
     }
 
-    .project-image img {
+    .project-image img,
+    .project-image video {
       width: 100%;
       height: 100%;
       display: block;
@@ -449,8 +455,38 @@
       transition: transform .8s cubic-bezier(.2, .7, .2, 1);
     }
 
-    .project-card:hover img {
+    .project-card:hover img,
+    .project-card:hover video {
       transform: scale(1.07);
+    }
+
+    /* GALERIA */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 110px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      background: var(--dark);
+    }
+
+    .gallery-item img,
+    .gallery-item video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .gallery-item:hover img,
+    .gallery-item:hover video {
+      transform: scale(1.05);
     }
 
     .project-number,
@@ -784,8 +820,14 @@
       background: var(--dark);
     }
 
-    .modal > img {
+    .modal > video {
+      object-fit: contain !important;
+    }
+
+    .modal > img,
+    .modal > video {
       width: 100%;
+      background: #000;
       max-height: 65vh;
       display: block;
       object-fit: cover;
@@ -929,6 +971,12 @@
         display: block;
       }
 
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+      }
+
       .project-info p {
         margin-top: 18px;
       }
@@ -1060,11 +1108,15 @@
 
       <!-- Imagem corrigida do fundo -->
       <div class="hero-image">
-        <img
-          src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=2200&q=90"
-          alt="Apresentação musical com luzes no palco"
-          onerror="this.style.display='none'"
-        >
+        <video
+          src="assets/hero.mp4"
+          poster="assets/hero.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          aria-hidden="true"
+        ></video>
       </div>
 
       <div class="hero-content">
@@ -1179,11 +1231,16 @@
           tabindex="0"
         >
           <div class="project-image">
-            <img
-              src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85"
-              alt="Público acompanhando uma apresentação musical"
-              onerror="this.style.display='none'"
-            >
+            <video
+              class="lazy-video"
+              data-src="assets/projeto-1.mp4"
+              poster="assets/projeto-1.jpg"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Cantor se apresentando no palco"
+            ></video>
 
             <span class="project-number">01</span>
             <span class="project-plus">+</span>
@@ -1213,9 +1270,9 @@
         >
           <div class="project-image">
             <img
-              src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=1200&q=85"
-              alt="Artista se apresentando em um palco"
-              onerror="this.style.display='none'"
+              src="assets/projeto-2.jpg"
+              alt="Artista cantando ao lado do DJ no palco"
+              loading="lazy"
             >
 
             <span class="project-number">02</span>
@@ -1246,9 +1303,10 @@
         >
           <div class="project-image">
             <img
-              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=85"
-              alt="Público em um evento ao vivo"
-              onerror="this.style.display='none'"
+              src="assets/projeto-3.jpg"
+              alt="Palco iluminado com telão durante o show"
+              loading="lazy"
+              style="object-position: center 72%"
             >
 
             <span class="project-number">03</span>
@@ -1272,6 +1330,22 @@
           </div>
         </article>
 
+      </div>
+
+      <!-- GALERIA -->
+      <div class="gallery">
+        <div class="gallery-item reveal"><video class="lazy-video" data-src="assets/galeria-v1.mp4" poster="assets/galeria-v1.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
+        <div class="gallery-item reveal"><img src="assets/galeria-f1.jpg" alt="Artista sob os refletores no palco" loading="lazy"></div>
+        <div class="gallery-item reveal"><video class="lazy-video" data-src="assets/galeria-v2.mp4" poster="assets/galeria-v2.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
+        <div class="gallery-item reveal"><img src="assets/galeria-f2.jpg" alt="Artista com o braço erguido em luz azul" loading="lazy"></div>
+        <div class="gallery-item reveal"><img src="assets/galeria-f3.jpg" alt="Artista cantando ao microfone" loading="lazy"></div>
+        <div class="gallery-item reveal"><video class="lazy-video" data-src="assets/galeria-v3.mp4" poster="assets/galeria-v3.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
+        <div class="gallery-item reveal"><img src="assets/galeria-f4.jpg" alt="Artista no palco com fumaça e luzes" loading="lazy"></div>
+        <div class="gallery-item reveal"><video class="lazy-video" data-src="assets/galeria-v4.mp4" poster="assets/galeria-v4.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
+        <div class="gallery-item reveal"><video class="lazy-video" data-src="assets/galeria-v5.mp4" poster="assets/galeria-v5.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
+        <div class="gallery-item reveal"><img src="assets/galeria-f5.jpg" alt="Palco com telão vermelho durante o show" loading="lazy"></div>
+        <div class="gallery-item reveal"><video class="lazy-video" data-src="assets/galeria-v6.mp4" poster="assets/galeria-v6.jpg" muted loop playsinline preload="none" aria-label="Show ao vivo"></video></div>
+        <div class="gallery-item reveal"><img src="assets/galeria-f6.jpg" alt="Artista apontando para o alto durante o show" loading="lazy"></div>
       </div>
     </section>
 
@@ -1556,6 +1630,7 @@
       </button>
 
       <img id="modalImage" src="" alt="">
+      <video id="modalVideo" controls playsinline hidden></video>
 
       <div class="modal-content">
         <span class="category" id="modalCategory"></span>
@@ -1573,24 +1648,22 @@
         category: "Cobertura de show",
         description:
           "Conteúdo espontâneo e cinematográfico para registrar a energia de uma apresentação ao vivo.",
-        image:
-          "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=90"
+        image: "assets/projeto-1.jpg",
+        video: "assets/projeto-1.mp4"
       },
       {
         title: "Antes das Luzes",
         category: "Bastidores",
         description:
           "Os momentos que acontecem antes do palco, revelando a preparação, a expectativa e a personalidade dos artistas.",
-        image:
-          "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=1400&q=90"
+        image: "assets/projeto-2.jpg"
       },
       {
         title: "Experiência ao Vivo",
         category: "Eventos",
         description:
           "Uma narrativa visual criada para aproximar o público da experiência do evento.",
-        image:
-          "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=90"
+        image: "assets/projeto-3.jpg"
       }
     ];
 
@@ -1626,9 +1699,21 @@
     const modalCategory = document.getElementById("modalCategory");
     const modalDescription = document.getElementById("modalDescription");
 
+    const modalVideo = document.getElementById("modalVideo");
+
     function openModal(project) {
-      modalImage.src = project.image;
-      modalImage.alt = project.title;
+      if (project.video) {
+        modalImage.hidden = true;
+        modalVideo.hidden = false;
+        modalVideo.poster = project.image;
+        modalVideo.src = project.video;
+        modalVideo.play().catch(() => {});
+      } else {
+        modalVideo.hidden = true;
+        modalImage.hidden = false;
+        modalImage.src = project.image;
+        modalImage.alt = project.title;
+      }
       modalTitle.textContent = project.title;
       modalCategory.textContent = project.category;
       modalDescription.textContent = project.description;
@@ -1638,6 +1723,9 @@
     }
 
     function closeModal() {
+      modalVideo.pause();
+      modalVideo.removeAttribute("src");
+      modalVideo.load();
       modalBackdrop.hidden = true;
       document.body.classList.remove("modal-open");
     }
@@ -1723,6 +1811,31 @@
 
     document.querySelectorAll(".reveal").forEach((element) => {
       observer.observe(element);
+    });
+
+    /* Vídeos: carregam e tocam só quando aparecem na tela */
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+
+          if (entry.isIntersecting) {
+            if (!video.src) {
+              video.src = video.dataset.src;
+            }
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      {
+        threshold: 0.25
+      }
+    );
+
+    document.querySelectorAll(".lazy-video").forEach((video) => {
+      videoObserver.observe(video);
     });
   </script>
 
