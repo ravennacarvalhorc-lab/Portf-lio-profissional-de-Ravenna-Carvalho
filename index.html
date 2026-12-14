@@ -1604,7 +1604,7 @@
 
       <div class="stats reveal">
         <div>
-          <strong>10<span>+</span></strong>
+          <strong><span class="count-up" data-count="10">10</span><span>+</span></strong>
           <p>anos de experiência na área</p>
         </div>
 
@@ -2319,6 +2319,40 @@
 
     window.addEventListener("scroll", updateWaFloat, { passive: true });
     updateWaFloat();
+
+    /* Contador: o número sobe de 1 até o valor final quando aparece na tela */
+    const countObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          const el = entry.target;
+          const target = Number(el.dataset.count);
+          const duration = 900;
+          const start = performance.now();
+
+          countObserver.unobserve(el);
+
+          function tick(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.max(1, Math.round(eased * target));
+
+            if (progress < 1) requestAnimationFrame(tick);
+          }
+
+          requestAnimationFrame(tick);
+        });
+      },
+      { threshold: 0.6 }
+    );
+
+    document.querySelectorAll(".count-up").forEach((el) => {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.textContent = "1";
+        countObserver.observe(el);
+      }
+    });
 
     /* Animação de entrada */
     const observer = new IntersectionObserver(
