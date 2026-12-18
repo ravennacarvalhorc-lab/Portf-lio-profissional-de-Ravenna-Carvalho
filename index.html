@@ -2545,6 +2545,20 @@
         backface-visibility: hidden;
       }
 
+      /* As duas fileiras andam juntas, mesma direção e velocidade */
+      .gallery-track--reverse {
+        animation-direction: normal;
+      }
+
+      /* Só aparecem quando as imagens das duas fileiras carregaram */
+      .gallery.is-loading {
+        opacity: 0;
+      }
+
+      .gallery {
+        transition: opacity .6s ease, transform .8s ease;
+      }
+
       /* No toque, rolar a página não deve travar a fileira */
       .gallery:hover .gallery-track,
       .gallery:active .gallery-track {
@@ -3692,6 +3706,36 @@
         img.decoding = "async";
         video.replaceWith(img);
       });
+
+      // as duas fileiras surgem juntas, depois que as imagens carregarem
+      const gallery = document.querySelector(".gallery");
+      if (gallery) {
+        gallery.classList.add("is-loading");
+        const imgs = [...gallery.querySelectorAll("img")];
+        let pending = imgs.length;
+        let revealed = false;
+        const reveal = () => {
+          if (revealed) return;
+          revealed = true;
+          gallery.classList.remove("is-loading");
+          // recomeça as duas animações no mesmo instante
+          gallery.querySelectorAll(".gallery-track").forEach((t) => {
+            t.style.animation = "none";
+            void t.offsetWidth;
+            t.style.animation = "";
+          });
+        };
+        const done = () => { if (--pending <= 0) reveal(); };
+        imgs.forEach((img) => {
+          if (img.complete) done();
+          else {
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+          }
+        });
+        if (!imgs.length) reveal();
+        setTimeout(reveal, 5000); // não espera para sempre numa conexão lenta
+      }
     }
 
     /* Carrossel: duplica os itens para o giro ficar contínuo, sem emenda */
