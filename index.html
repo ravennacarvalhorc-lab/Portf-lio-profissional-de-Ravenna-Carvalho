@@ -2672,6 +2672,42 @@
       }
     }
 
+    /* Setas desenhadas (no lugar de caracteres que viram emoji no celular) */
+    .arr {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      flex: none;
+      vertical-align: -.12em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btn-arrow {
+      display: inline-flex;
+    }
+
+    .modal-arrow .arr {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.8;
+    }
+
+    .service-arrow .arr,
+    .contact-card-arrow .arr {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.6;
+    }
+
+    /* Bolinhas do carrossel de projetos (só celular) */
+    .project-dots {
+      display: none;
+    }
+
     /* ===== Ajustes finos só para celular (não afetam o desktop) ===== */
     .swipe-hint {
       display: none;
@@ -2722,11 +2758,29 @@
         text-align: right;
       }
 
-      /* Projetos: dica de arrastar */
+      .project-dots {
+        display: flex;
+        gap: 8px;
+      }
+
+      .project-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(244, 241, 236, .25);
+        transition: width .35s ease, background-color .35s ease;
+      }
+
+      .project-dots span.is-active {
+        width: 24px;
+        background: var(--orange);
+      }
+
+      /* Projetos: dica de arrastar + bolinhas */
       .swipe-hint {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: space-between;
         gap: 10px;
         margin-top: 18px;
         color: rgba(244, 241, 236, .45);
@@ -2736,7 +2790,15 @@
         text-transform: uppercase;
       }
 
-      .swipe-hint span {
+      .swipe-text {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-style: normal;
+      }
+
+      .swipe-text > span {
+        display: inline-flex;
         color: var(--orange);
         animation: swipeNudge 1.6s ease-in-out infinite;
       }
@@ -2865,6 +2927,10 @@
 
   <!-- Ícones (usados com <use href="#i-...">) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arr-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arr-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arr-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arr-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24">
       <rect x="3" y="3" width="18" height="18" rx="5"/>
       <circle cx="12" cy="12" r="4"/>
@@ -2913,7 +2979,7 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      Vamos conversar <span class="btn-arrow" aria-hidden="true">↗</span>
+      Vamos conversar <span class="btn-arrow" aria-hidden="true"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
     </a>
   </header>
 
@@ -2961,7 +3027,7 @@
 
         <div class="hero-actions">
           <a href="#projetos" class="button button-primary">
-            Conheça meu trabalho <span class="btn-arrow" aria-hidden="true">↗</span>
+            Conheça meu trabalho <span class="btn-arrow" aria-hidden="true"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
           </a>
 
           <a href="#contato" class="button button-outline">
@@ -3017,7 +3083,7 @@
           </p>
 
           <a href="#contato" class="text-link">
-            Conheça meu olhar <span class="btn-arrow" aria-hidden="true">↗</span>
+            Conheça meu olhar <span class="btn-arrow" aria-hidden="true"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
           </a>
         </div>
       </div>
@@ -3095,7 +3161,7 @@
             </p>
 
             <button class="project-link">
-              Ver projeto <span class="btn-arrow" aria-hidden="true">↗</span>
+              Ver projeto <span class="btn-arrow" aria-hidden="true"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
             </button>
           </div>
         </article>
@@ -3109,7 +3175,7 @@
             <img
               src="assets/projeto-2.jpg"
               alt="Artista cantando ao lado do DJ no palco"
-              loading="lazy"
+              loading="eager"
             >
 
             <span class="project-number">02</span>
@@ -3128,7 +3194,7 @@
             </p>
 
             <button class="project-link">
-              Ver projeto <span class="btn-arrow" aria-hidden="true">↗</span>
+              Ver projeto <span class="btn-arrow" aria-hidden="true"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
             </button>
           </div>
         </article>
@@ -3142,7 +3208,7 @@
             <img
               src="assets/projeto-3.jpg"
               alt="Palco iluminado com telão durante o show"
-              loading="lazy"
+              loading="eager"
               style="object-position: center 72%"
             >
 
@@ -3162,14 +3228,14 @@
             </p>
 
             <button class="project-link">
-              Ver projeto <span class="btn-arrow" aria-hidden="true">↗</span>
+              Ver projeto <span class="btn-arrow" aria-hidden="true"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
             </button>
           </div>
         </article>
 
       </div>
 
-      <p class="swipe-hint" aria-hidden="true">Arraste para ver mais <span>→</span></p>
+      <p class="swipe-hint" aria-hidden="true"><span class="project-dots" id="projectDots"></span><em class="swipe-text">Arraste para ver mais <span><svg class="arr" aria-hidden="true"><use href="#i-arr-right"/></svg></span></em></p>
 
       <!-- PLAYER DE PROJETOS (desktop) -->
       <div class="project-player reveal" id="projectPlayer">
@@ -3191,11 +3257,11 @@
 
             <div class="player-actions">
               <button type="button" class="button button-primary" id="playerOpen">
-                Ver projeto <span class="btn-arrow" aria-hidden="true">↗</span>
+                Ver projeto <span class="btn-arrow" aria-hidden="true"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
               </button>
               <div class="player-arrows">
-                <button type="button" class="modal-arrow" id="playerPrev" aria-label="Projeto anterior">←</button>
-                <button type="button" class="modal-arrow" id="playerNext" aria-label="Próximo projeto">→</button>
+                <button type="button" class="modal-arrow" id="playerPrev" aria-label="Projeto anterior"><svg class="arr" aria-hidden="true"><use href="#i-arr-left"/></svg></button>
+                <button type="button" class="modal-arrow" id="playerNext" aria-label="Próximo projeto"><svg class="arr" aria-hidden="true"><use href="#i-arr-right"/></svg></button>
               </div>
             </div>
           </div>
@@ -3220,7 +3286,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          Ver mais no Instagram ↗
+          Ver mais no Instagram <svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg>
         </a>
       </div>
 
@@ -3280,7 +3346,7 @@
             Narrativas visuais autênticas para transformar momentos reais em
             histórias que permanecem.
           </p>
-          <span class="service-arrow">↗</span>
+          <span class="service-arrow"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
         </article>
 
         <article class="service-card reveal">
@@ -3290,7 +3356,7 @@
             Registro em tempo real da energia, das pessoas e dos detalhes que
             tornam cada evento único.
           </p>
-          <span class="service-arrow">↗</span>
+          <span class="service-arrow"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
         </article>
 
         <article class="service-card reveal">
@@ -3300,7 +3366,7 @@
             Conteúdo estratégico e sensível para aproximar artistas, público
             e identidade.
           </p>
-          <span class="service-arrow">↗</span>
+          <span class="service-arrow"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
         </article>
 
         <article class="service-card reveal">
@@ -3310,7 +3376,7 @@
             Conceito, linguagem e olhar visual para projetos com personalidade
             e intenção.
           </p>
-          <span class="service-arrow">↗</span>
+          <span class="service-arrow"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
         </article>
 
       </div>
@@ -3413,7 +3479,7 @@
               <small>WhatsApp</small>
               <strong>(85) 99921-6601</strong>
             </span>
-            <span class="contact-card-arrow">↗</span>
+            <span class="contact-card-arrow"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
           </a>
 
           <a
@@ -3427,7 +3493,7 @@
               <small>Instagram</small>
               <strong>@ravenna_c</strong>
             </span>
-            <span class="contact-card-arrow">↗</span>
+            <span class="contact-card-arrow"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
           </a>
 
           <a class="contact-card" href="mailto:ravenna.marketing@gmail.com">
@@ -3436,7 +3502,7 @@
               <small>E-mail</small>
               <strong>ravenna.marketing@gmail.com</strong>
             </span>
-            <span class="contact-card-arrow">↗</span>
+            <span class="contact-card-arrow"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
           </a>
         </div>
       </div>
@@ -3496,7 +3562,7 @@
         </label>
 
         <button class="button button-primary" type="submit">
-          Enviar mensagem <span class="btn-arrow" aria-hidden="true">↗</span>
+          Enviar mensagem <span class="btn-arrow" aria-hidden="true"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
         </button>
 
         <p class="success-message" id="successMessage" hidden>
@@ -3531,15 +3597,15 @@
       <div>
         <span class="footer-title">Redes</span>
         <div class="footer-list">
-          <a href="https://www.instagram.com/ravenna_c/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-          <a href="https://wa.me/5585999216601?text=Ol%C3%A1%2C%20Ravenna!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a href="https://www.instagram.com/ravenna_c/" target="_blank" rel="noopener noreferrer">Instagram <svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></a>
+          <a href="https://wa.me/5585999216601?text=Ol%C3%A1%2C%20Ravenna!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">WhatsApp <svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
       <small>© <span id="currentYear"></span> Ravenna Carvalho. Todos os direitos reservados.</small>
-      <a href="#inicio">Voltar ao topo ↑</a>
+      <a href="#inicio">Voltar ao topo <svg class="arr" aria-hidden="true"><use href="#i-arr-up"/></svg></a>
     </div>
 
   </footer>
@@ -3589,11 +3655,11 @@
 
         <div class="modal-bottom">
           <a href="#contato" class="button button-primary" id="modalCta">
-            Quero algo assim <span class="btn-arrow" aria-hidden="true">↗</span>
+            Quero algo assim <span class="btn-arrow" aria-hidden="true"><svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg></span>
           </a>
           <div class="modal-nav">
-            <button type="button" class="modal-arrow" id="modalPrev" aria-label="Projeto anterior">←</button>
-            <button type="button" class="modal-arrow" id="modalNext" aria-label="Próximo projeto">→</button>
+            <button type="button" class="modal-arrow" id="modalPrev" aria-label="Projeto anterior"><svg class="arr" aria-hidden="true"><use href="#i-arr-left"/></svg></button>
+            <button type="button" class="modal-arrow" id="modalNext" aria-label="Próximo projeto"><svg class="arr" aria-hidden="true"><use href="#i-arr-right"/></svg></button>
           </div>
         </div>
       </div>
@@ -3882,6 +3948,33 @@
       card.querySelector(".project-image")?.appendChild(bars);
     });
 
+    /* Carrossel do celular: bolinhas acompanham o projeto visível */
+    const projectDots = document.getElementById("projectDots");
+    if (projectDots && projectGrid) {
+      const dots = projectCards.map((card, i) => {
+        const dot = document.createElement("span");
+        dot.addEventListener("click", () => {
+          projectGrid.scrollTo({ left: card.offsetLeft - projectCards[0].offsetLeft, behavior: "smooth" });
+        });
+        projectDots.appendChild(dot);
+        return dot;
+      });
+
+      const updateDots = () => {
+        const left = projectGrid.scrollLeft;
+        let current = 0;
+        let best = Infinity;
+        projectCards.forEach((card, i) => {
+          const d = Math.abs(card.offsetLeft - projectCards[0].offsetLeft - left);
+          if (d < best) { best = d; current = i; }
+        });
+        dots.forEach((dot, i) => dot.classList.toggle("is-active", i === current));
+      };
+
+      projectGrid.addEventListener("scroll", updateDots, { passive: true });
+      updateDots();
+    }
+
     /* Player de projetos: destaque grande + miniaturas, avança sozinho */
     const player = document.getElementById("projectPlayer");
 
@@ -4020,7 +4113,7 @@
       const cursor = document.createElement("span");
       cursor.className = "project-cursor";
       cursor.setAttribute("aria-hidden", "true");
-      cursor.textContent = "Ver ↗";
+      cursor.innerHTML = 'Ver <svg class="arr" aria-hidden="true"><use href="#i-arr-ur"/></svg>';
       projectGrid.appendChild(cursor);
       projectGrid.classList.add("has-cursor");
 
