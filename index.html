@@ -1324,6 +1324,8 @@
     .gallery-item {
       position: relative;
       flex: 0 0 clamp(170px, 15vw, 240px);
+      /* largura explícita: o Safari calcula a fileira pelo tamanho original das fotos sem isso */
+      width: clamp(170px, 15vw, 240px);
       margin-right: 14px;
       overflow: hidden;
       aspect-ratio: 9 / 16;
@@ -2535,14 +2537,15 @@
 
       .gallery-item {
         flex-basis: 36vw;
+        width: 36vw;
         margin-right: 10px;
       }
 
-      /* Ritmo calmo como no desktop, e giro suave na GPU */
+      /* Ritmo calmo como no desktop.
+         Sem will-change: no Safari do iPhone, uma camada tão larga (~4000px)
+         deixa de ser desenhada e a segunda fileira some. */
       .gallery-track {
         animation-duration: 75s;
-        will-change: transform;
-        backface-visibility: hidden;
       }
 
       /* Só aparecem quando as imagens das duas fileiras carregaram */
@@ -3700,6 +3703,11 @@
         img.alt = video.getAttribute("aria-label") || "";
         img.decoding = "async";
         video.replaceWith(img);
+      });
+
+      // fotos da galeria carregam direto (o Safari pode ignorar "lazy" em fileiras que se movem)
+      document.querySelectorAll('.gallery-item img[loading="lazy"]').forEach((img) => {
+        img.loading = "eager";
       });
 
       // as duas fileiras surgem juntas, depois que as imagens carregarem
