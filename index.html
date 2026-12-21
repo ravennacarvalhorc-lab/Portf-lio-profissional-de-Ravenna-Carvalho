@@ -252,18 +252,25 @@
         );
     }
 
-    .hero-image img,
     /* Vídeos decorativos (fundo, projetos, galeria) sem o botão de play do Safari,
-       que aparece quando o iPhone bloqueia o início automático (Modo de Pouca Energia) */
-    video:not([controls])::-webkit-media-controls,
-    video:not([controls])::-webkit-media-controls-panel,
-    video:not([controls])::-webkit-media-controls-overlay-play-button,
+       que aparece quando o iPhone bloqueia o início automático (Modo de Pouca Energia).
+       Uma regra por seletor: se o navegador não reconhecer um, os outros continuam valendo. */
     video:not([controls])::-webkit-media-controls-start-playback-button {
       display: none !important;
       -webkit-appearance: none;
       opacity: 0 !important;
     }
+    video:not([controls])::-webkit-media-controls-overlay-play-button {
+      display: none !important;
+      -webkit-appearance: none;
+      opacity: 0 !important;
+    }
+    video:not([controls])::-webkit-media-controls {
+      display: none !important;
+      -webkit-appearance: none;
+    }
 
+    .hero-image img,
     .hero-image video {
       width: 100%;
       height: 100%;
@@ -3792,7 +3799,11 @@
        o primeiro toque na página libera todos (fundo, projetos e galeria) */
     const unlockVideos = () => {
       document.querySelectorAll("video:not(#modalVideo)").forEach((v) => {
-        if (!v.currentSrc && !v.getAttribute("src")) return; // vídeo ainda não carregado
+        if (!v.currentSrc && !v.getAttribute("src")) {
+          // com o bloqueio ativo, carrega agora para que o toque libere este vídeo também
+          if (v._posterImg && v.dataset.src) v.src = v.dataset.src;
+          else return; // vídeo ainda não carregado
+        }
         const r = v.getBoundingClientRect();
         const onScreen = r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
         v.muted = true;
@@ -3801,9 +3812,55 @@
           .catch(() => {});
       });
     };
+    // tenta a cada toque (rolar nem sempre conta como toque no iPhone) até o vídeo de fundo rodar
     ["touchend", "click"].forEach((ev) =>
-      document.addEventListener(ev, unlockVideos, { once: true, passive: true })
+      document.addEventListener(ev, unlockVideos, { passive: true })
     );
+    const stopUnlocking = () =>
+      ["touchend", "click"].forEach((ev) => document.removeEventListener(ev, unlockVideos));
+    const heroVid = document.getElementById("heroVideo");
+    if (!heroVid || (!heroVid.paused && heroVid.currentTime > 0)) stopUnlocking();
+    else heroVid.addEventListener("playing", stopUnlocking, { once: true });
+
+    /* Se o iPhone bloquear os vídeos, cada um vira sua imagem de capa (sem o triângulo de play);
+       quando o vídeo começa a tocar (após o primeiro toque), a imagem sai e o vídeo volta */
+    (function () {
+      const hero = document.getElementById("heroVideo");
+      if (!hero) return;
+
+      const showPoster = (v) => {
+        const poster = v.getAttribute("poster") || v.poster;
+        if (!poster || v._posterImg) return;
+        const img = document.createElement("img");
+        img.src = poster;
+        img.alt = "";
+        img.setAttribute("aria-hidden", "true");
+        img.className = "video-poster-fallback";
+        const cs = getComputedStyle(v);
+        const parent = v.parentElement;
+        if (getComputedStyle(parent).position === "static") parent.style.position = "relative";
+        img.style.cssText =
+          "position:absolute;left:0;top:0;width:100%;height:100%;" +
+          "object-fit:" + cs.objectFit + ";object-position:" + cs.objectPosition + ";" +
+          "filter:" + cs.filter + ";pointer-events:none;margin:0;transform:none;";
+        v.after(img);
+        v._posterImg = img;
+        v.style.opacity = "0"; // o vídeo (e seu triângulo de play) fica invisível
+        v.addEventListener("playing", () => {
+          if (!v._posterImg) return;
+          v._posterImg.remove();
+          v._posterImg = null;
+          v.style.opacity = "";
+        }, { once: true });
+      };
+
+      hero.play()
+        .then(() => {})
+        .catch((err) => {
+          if (err && err.name !== "NotAllowedError") return;
+          document.querySelectorAll("video:not(#modalVideo)").forEach(showPoster);
+        });
+    })();
 
     /* Barra de progresso da rolagem */
     const scrollProgress = document.getElementById("scrollProgress");
