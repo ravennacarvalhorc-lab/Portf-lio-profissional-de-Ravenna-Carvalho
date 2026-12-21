@@ -253,6 +253,17 @@
     }
 
     .hero-image img,
+    /* Vídeos decorativos (fundo, projetos, galeria) sem o botão de play do Safari,
+       que aparece quando o iPhone bloqueia o início automático (Modo de Pouca Energia) */
+    video:not([controls])::-webkit-media-controls,
+    video:not([controls])::-webkit-media-controls-panel,
+    video:not([controls])::-webkit-media-controls-overlay-play-button,
+    video:not([controls])::-webkit-media-controls-start-playback-button {
+      display: none !important;
+      -webkit-appearance: none;
+      opacity: 0 !important;
+    }
+
     .hero-image video {
       width: 100%;
       height: 100%;
@@ -2568,16 +2579,7 @@
         transform: none;
       }
 
-      /* Sem o botão de play do iPhone: os vídeos são decorativos, como GIFs */
       .gallery-item video { pointer-events: none; }
-      .gallery-item video::-webkit-media-controls,
-      .gallery-item video::-webkit-media-controls-panel,
-      .gallery-item video::-webkit-media-controls-overlay-play-button,
-      .gallery-item video::-webkit-media-controls-start-playback-button {
-        display: none !important;
-        -webkit-appearance: none;
-        opacity: 0 !important;
-      }
 
       .gallery-track + .gallery-track {
         margin-top: 10px;
@@ -3784,18 +3786,24 @@
         v.addEventListener("pause", () => setTimeout(resume, 50));
         galleryVideoObserver.observe(v);
       });
-
-      // Modo de Pouca Energia do iPhone bloqueia o início automático; o primeiro toque na tela libera
-      const unlockGalleryVideos = () => {
-        document.querySelectorAll(".gallery-item video").forEach((v) => {
-          if (v.dataset.onScreen) v.play().catch(() => {});
-          else v.play().then(() => { if (!v.dataset.onScreen) v.pause(); }).catch(() => {});
-        });
-      };
-      ["touchend", "click"].forEach((ev) =>
-        document.addEventListener(ev, unlockGalleryVideos, { once: true, passive: true })
-      );
     }
+
+    /* Modo de Pouca Energia do iPhone bloqueia o início automático dos vídeos;
+       o primeiro toque na página libera todos (fundo, projetos e galeria) */
+    const unlockVideos = () => {
+      document.querySelectorAll("video:not(#modalVideo)").forEach((v) => {
+        if (!v.currentSrc && !v.getAttribute("src")) return; // vídeo ainda não carregado
+        const r = v.getBoundingClientRect();
+        const onScreen = r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+        v.muted = true;
+        v.play()
+          .then(() => { if (!onScreen && !v.dataset.onScreen) v.pause(); })
+          .catch(() => {});
+      });
+    };
+    ["touchend", "click"].forEach((ev) =>
+      document.addEventListener(ev, unlockVideos, { once: true, passive: true })
+    );
 
     /* Barra de progresso da rolagem */
     const scrollProgress = document.getElementById("scrollProgress");
