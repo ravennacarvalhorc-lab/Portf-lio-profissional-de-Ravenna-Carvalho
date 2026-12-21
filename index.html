@@ -3694,15 +3694,17 @@
   </div>
 
   <script>
-    /* Celular: a galeria usa as capas (imagens) no lugar dos vídeos.
-       Dezenas de vídeos entrando e saindo da tela em movimento travam e piscam no celular. */
-    if (window.matchMedia("(max-width: 800px)").matches) {
+    /* Celular: a galeria usa versões leves dos vídeos (assets/m/: 5s, sem som, ~150KB),
+       que rodam em loop como um GIF. Os originais pesariam ~33MB no 4G. */
+    const isMobileGallery = window.matchMedia("(max-width: 800px)").matches;
+    if (isMobileGallery) {
       document.querySelectorAll(".gallery-item video.lazy-video").forEach((video) => {
-        const img = document.createElement("img");
-        img.src = video.getAttribute("poster");
-        img.alt = video.getAttribute("aria-label") || "";
-        img.decoding = "async";
-        video.replaceWith(img);
+        video.classList.remove("lazy-video"); // fica fora do observador geral de vídeos
+        video.src = video.dataset.src.replace("assets/", "assets/m/");
+        video.preload = "auto";
+        video.muted = true;
+        video.setAttribute("muted", "");
+        video.setAttribute("autoplay", "");
       });
 
       // fotos da galeria carregam direto (o Safari pode ignorar "lazy" em fileiras que se movem)
@@ -3749,6 +3751,25 @@
         track.appendChild(clone);
       });
     });
+
+    /* Celular: cada vídeo da galeria só toca enquanto está na tela (poupa bateria) */
+    if (isMobileGallery) {
+      const galleryVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          target.dataset.onScreen = isIntersecting ? "1" : "";
+          if (isIntersecting) target.play().catch(() => {});
+          else target.pause();
+        });
+      }, { rootMargin: "0px 60px" });
+      document.querySelectorAll(".gallery-item video").forEach((v) => {
+        v.muted = true;
+        // garante o loop mesmo se o navegador parar no fim do clipe
+        const resume = () => { if (v.dataset.onScreen) v.play().catch(() => {}); };
+        v.addEventListener("ended", () => { v.currentTime = 0; resume(); });
+        v.addEventListener("pause", () => setTimeout(resume, 50));
+        galleryVideoObserver.observe(v);
+      });
+    }
 
     /* Barra de progresso da rolagem */
     const scrollProgress = document.getElementById("scrollProgress");
