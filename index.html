@@ -2568,6 +2568,17 @@
         transform: none;
       }
 
+      /* Sem o botão de play do iPhone: os vídeos são decorativos, como GIFs */
+      .gallery-item video { pointer-events: none; }
+      .gallery-item video::-webkit-media-controls,
+      .gallery-item video::-webkit-media-controls-panel,
+      .gallery-item video::-webkit-media-controls-overlay-play-button,
+      .gallery-item video::-webkit-media-controls-start-playback-button {
+        display: none !important;
+        -webkit-appearance: none;
+        opacity: 0 !important;
+      }
+
       .gallery-track + .gallery-track {
         margin-top: 10px;
       }
@@ -3705,6 +3716,10 @@
         video.muted = true;
         video.setAttribute("muted", "");
         video.setAttribute("autoplay", "");
+        video.setAttribute("webkit-playsinline", "");
+        video.setAttribute("disablepictureinpicture", "");
+        video.setAttribute("disableremoteplayback", "");
+        video.controls = false;
       });
 
       // fotos da galeria carregam direto (o Safari pode ignorar "lazy" em fileiras que se movem)
@@ -3769,6 +3784,17 @@
         v.addEventListener("pause", () => setTimeout(resume, 50));
         galleryVideoObserver.observe(v);
       });
+
+      // Modo de Pouca Energia do iPhone bloqueia o início automático; o primeiro toque na tela libera
+      const unlockGalleryVideos = () => {
+        document.querySelectorAll(".gallery-item video").forEach((v) => {
+          if (v.dataset.onScreen) v.play().catch(() => {});
+          else v.play().then(() => { if (!v.dataset.onScreen) v.pause(); }).catch(() => {});
+        });
+      };
+      ["touchend", "click"].forEach((ev) =>
+        document.addEventListener(ev, unlockGalleryVideos, { once: true, passive: true })
+      );
     }
 
     /* Barra de progresso da rolagem */
